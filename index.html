@@ -1,4 +1,4 @@
-<! DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,17 +7,23 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis. com/css2? family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6. 4.0/css/all.min.css">
+    <link href="https://fonts. googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4. 0/css/all.min. css">
 </head>
 <body>
+    <!-- Cursor Glow Effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    
+    <!-- Floating Particles Background -->
+    <div class="particles" id="particles"></div>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="nav-logo">
                 <span class="logo-gradient">RR</span>
             </a>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="navMenu">
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#experience" class="nav-link">Experience</a></li>
@@ -40,28 +46,56 @@
     <section class="hero" id="hero">
         <div class="hero-container">
             <div class="hero-content">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name">Rajkumar <span class="gradient-text">Ravichandran</span></h1>
-                <h2 class="hero-title">Software Development Engineer</h2>
+                <p class="hero-greeting">
+                    <span class="wave">👋</span> Hello, I'm
+                </p>
+                <h1 class="hero-name">
+                    <span class="name-letter">R</span><span class="name-letter">a</span><span class="name-letter">j</span><span class="name-letter">k</span><span class="name-letter">u</span><span class="name-letter">m</span><span class="name-letter">a</span><span class="name-letter">r</span>
+                    <br>
+                    <span class="gradient-text">
+                        <span class="name-letter">R</span><span class="name-letter">a</span><span class="name-letter">v</span><span class="name-letter">i</span><span class="name-letter">c</span><span class="name-letter">h</span><span class="name-letter">a</span><span class="name-letter">n</span><span class="name-letter">d</span><span class="name-letter">r</span><span class="name-letter">a</span><span class="name-letter">n</span>
+                    </span>
+                </h1>
+                <div class="hero-title-wrapper">
+                    <h2 class="hero-title">
+                        <span class="title-static">I'm a </span>
+                        <span class="title-dynamic" id="typingText"></span>
+                        <span class="typing-cursor">|</span>
+                    </h2>
+                </div>
                 <p class="hero-subtitle">Building scalable, backend-heavy systems with passion</p>
                 <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                    <a href="#projects" class="btn btn-secondary">View Work</a>
+                    <a href="#contact" class="btn btn-primary magnetic">
+                        <span>Get In Touch</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#projects" class="btn btn-secondary magnetic">
+                        <span>View Work</span>
+                        <i class="fas fa-eye"></i>
+                    </a>
                 </div>
                 <div class="hero-social">
-                    <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" aria-label="LinkedIn" class="social-icon magnetic">
                         <i class="fab fa-linkedin-in"></i>
+                        <span class="social-tooltip">LinkedIn</span>
                     </a>
-                    <a href="https://github. com/rajravi24" target="_blank" aria-label="GitHub">
+                    <a href="https://github.com/rajravi24" target="_blank" aria-label="GitHub" class="social-icon magnetic">
                         <i class="fab fa-github"></i>
+                        <span class="social-tooltip">GitHub</span>
                     </a>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="hero-blob"></div>
-                <div class="hero-circle circle-1"></div>
-                <div class="hero-circle circle-2"></div>
-                <div class="hero-circle circle-3"></div>
+                <div class="hero-image-container">
+                    <div class="hero-blob"></div>
+                    <div class="code-float code-1">&lt;/&gt;</div>
+                    <div class="code-float code-2">{... }</div>
+                    <div class="code-float code-3">( )</div>
+                    <div class="tech-icon tech-1"><i class="fab fa-java"></i></div>
+                    <div class="tech-icon tech-2"><i class="fab fa-js"></i></div>
+                    <div class="tech-icon tech-3"><i class="fas fa-database"></i></div>
+                    <div class="tech-icon tech-4"><i class="fas fa-cloud"></i></div>
+                </div>
             </div>
         </div>
         <div class="scroll-indicator">
@@ -73,26 +107,65 @@
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
-            <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+            <h2 class="section-title fade-in">About <span class="gradient-text">Me</span></h2>
             <div class="about-content">
-                <div class="about-text">
-                    <p class="about-intro">I'm a software engineer with experience in building scalable, backend-heavy systems using <strong>Java</strong>, <strong>JavaScript</strong>, <strong>SQL</strong>, and <strong>Redis</strong>. </p>
-                    <p>I'm passionate about solving real-world problems through clean architecture, efficient code, and a deep understanding of system behavior.</p>
-                    <p>My core strength lies in breaking down complex challenges and crafting practical, maintainable solutions. From designing workflows to optimizing performance, I believe every line of code contributes to the bigger picture. </p>
-                    <p class="about-highlight"><em>Always learning, always improving — with a strong interest in system design and backend problem solving.</em></p>
+                <div class="about-text fade-in">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <p class="about-intro">I'm a software engineer with experience in building scalable, backend-heavy systems using <span class="highlight">Java</span>, <span class="highlight">JavaScript</span>, <span class="highlight">SQL</span>, and <span class="highlight">Redis</span>. </p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <p>I'm passionate about solving real-world problems through clean architecture, efficient code, and a deep understanding of system behavior.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <p>My core strength lies in breaking down complex challenges and crafting practical, maintainable solutions.  From designing workflows to optimizing performance, I believe every line of code contributes to the bigger picture.</p>
+                    </div>
+                    <div class="about-card highlight-card">
+                        <div class="about-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <p><em>Always learning, always improving — with a strong interest in system design and backend problem solving.</em></p>
+                    </div>
                 </div>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <span class="stat-number">5+</span>
+                <div class="about-stats fade-in">
+                    <div class="stat-card" data-count="5">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <span class="stat-number counter">0</span>
+                        <span class="stat-suffix">+</span>
                         <span class="stat-label">Years Experience</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="--fill-width: 85%"></div>
+                        </div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-icon zoho-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
                         <span class="stat-number">Zoho</span>
                         <span class="stat-label">Current Company</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="--fill-width: 100%"></div>
+                        </div>
                     </div>
                     <div class="stat-card">
+                        <div class="stat-icon backend-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
                         <span class="stat-number">Backend</span>
                         <span class="stat-label">Specialization</span>
+                        <div class="stat-bar">
+                            <div class="stat-bar-fill" style="--fill-width: 90%"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -102,56 +175,105 @@
     <!-- Skills Section -->
     <section class="skills" id="skills">
         <div class="container">
-            <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+            <h2 class="section-title fade-in">My <span class="gradient-text">Skills</span></h2>
             <div class="skills-grid">
-                <div class="skill-card" data-aos="fade-up">
-                    <div class="skill-icon java">
-                        <i class="fab fa-java"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon java">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <h3>Java</h3>
+                        <p>Building robust backend systems and scalable applications</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 90%"></div>
+                        </div>
+                        <span class="skill-percent">90%</span>
                     </div>
-                    <h3>Java</h3>
-                    <p>Building robust backend systems and scalable applications</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="skill-icon js">
-                        <i class="fab fa-js-square"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon js">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <h3>JavaScript</h3>
+                        <p>Creating interactive and dynamic web experiences</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 85%"></div>
+                        </div>
+                        <span class="skill-percent">85%</span>
                     </div>
-                    <h3>JavaScript</h3>
-                    <p>Creating interactive and dynamic web experiences</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="skill-icon redis">
-                        <i class="fas fa-database"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon redis">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Redis</h3>
+                        <p>In-memory data structure store for caching & performance</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 80%"></div>
+                        </div>
+                        <span class="skill-percent">80%</span>
                     </div>
-                    <h3>Redis</h3>
-                    <p>In-memory data structure store for caching & performance</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="skill-icon sql">
-                        <i class="fas fa-table"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon sql">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <h3>SQL</h3>
+                        <p>Database design, optimization, and complex queries</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 88%"></div>
+                        </div>
+                        <span class="skill-percent">88%</span>
                     </div>
-                    <h3>SQL</h3>
-                    <p>Database design, optimization, and complex queries</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="skill-icon cloud">
-                        <i class="fas fa-cloud"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon cloud">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3>Cloud Technologies</h3>
+                        <p>Deploying and managing cloud-based infrastructure</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 75%"></div>
+                        </div>
+                        <span class="skill-percent">75%</span>
                     </div>
-                    <h3>Cloud Technologies</h3>
-                    <p>Deploying and managing cloud-based infrastructure</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
-                    <div class="skill-icon web">
-                        <i class="fas fa-code"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon web">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>Full-stack development with modern frameworks</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 82%"></div>
+                        </div>
+                        <span class="skill-percent">82%</span>
                     </div>
-                    <h3>Web Development</h3>
-                    <p>Full-stack development with modern frameworks</p>
+                    <div class="skill-card-glow"></div>
                 </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="600">
-                    <div class="skill-icon oop">
-                        <i class="fas fa-cubes"></i>
+                <div class="skill-card fade-in" data-tilt>
+                    <div class="skill-card-inner">
+                        <div class="skill-icon oop">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                        <h3>OOP</h3>
+                        <p>Object-oriented design patterns and principles</p>
+                        <div class="skill-level">
+                            <div class="skill-level-bar" style="--level: 92%"></div>
+                        </div>
+                        <span class="skill-percent">92%</span>
                     </div>
-                    <h3>OOP</h3>
-                    <p>Object-oriented design patterns and principles</p>
+                    <div class="skill-card-glow"></div>
                 </div>
             </div>
         </div>
@@ -160,17 +282,31 @@
     <!-- Experience Section -->
     <section class="experience" id="experience">
         <div class="container">
-            <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+            <h2 class="section-title fade-in">Work <span class="gradient-text">Experience</span></h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker">
+                        <div class="timeline-marker-inner"></div>
+                    </div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3>Member Technical Staff</h3>
-                            <span class="company">Zoho Corporation</span>
+                            <div class="timeline-company-logo">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="timeline-header-text">
+                                <h3>Member Technical Staff</h3>
+                                <span class="company">Zoho Corporation</span>
+                            </div>
+                            <span class="timeline-date">
+                                <i class="fas fa-calendar"></i> 2018 - Present
+                            </span>
                         </div>
-                        <span class="timeline-date">2018 - Present</span>
                         <p>Working on building scalable backend systems for Zoho products. Contributing to Zoho Assist - a remote support and access software solution.</p>
+                        <ul class="timeline-highlights">
+                            <li><i class="fas fa-check-circle"></i> Built scalable backend microservices</li>
+                            <li><i class="fas fa-check-circle"></i> Optimized database queries for performance</li>
+                            <li><i class="fas fa-check-circle"></i> Implemented caching strategies with Redis</li>
+                        </ul>
                         <div class="timeline-tags">
                             <span>Java</span>
                             <span>JavaScript</span>
@@ -179,15 +315,28 @@
                         </div>
                     </div>
                 </div>
-                <div class="timeline-item">
-                    <div class="timeline-marker"></div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker">
+                        <div class="timeline-marker-inner"></div>
+                    </div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <h3>Software Developer</h3>
-                            <span class="company">TSMT Technology Pvt Ltd</span>
+                            <div class="timeline-company-logo">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="timeline-header-text">
+                                <h3>Software Developer</h3>
+                                <span class="company">TSMT Technology Pvt Ltd</span>
+                            </div>
+                            <span class="timeline-date">
+                                <i class="fas fa-calendar"></i> Previous Role
+                            </span>
                         </div>
-                        <span class="timeline-date">Previous Role</span>
-                        <p>Gained foundational experience in software development and building practical solutions for real-world challenges. </p>
+                        <p>Gained foundational experience in software development and building practical solutions for real-world challenges.</p>
+                        <ul class="timeline-highlights">
+                            <li><i class="fas fa-check-circle"></i> Developed core application features</li>
+                            <li><i class="fas fa-check-circle"></i> Collaborated with cross-functional teams</li>
+                        </ul>
                         <div class="timeline-tags">
                             <span>Development</span>
                             <span>Problem Solving</span>
@@ -201,30 +350,55 @@
     <!-- Projects Section -->
     <section class="projects" id="projects">
         <div class="container">
-            <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+            <h2 class="section-title fade-in">Featured <span class="gradient-text">Projects</span></h2>
             <div class="projects-grid">
-                <div class="project-card featured">
-                    <div class="project-image">
-                        <div class="project-overlay">
-                            <a href="https://www.zoho. com/assist/" target="_blank" class="project-link">
-                                <i class="fas fa-external-link-alt"></i>
+                <div class="project-card fade-in">
+                    <div class="project-card-inner">
+                        <div class="project-image">
+                            <div class="project-placeholder">
+                                <i class="fas fa-desktop"></i>
+                                <div class="project-screens">
+                                    <div class="screen screen-1"></div>
+                                    <div class="screen screen-2"></div>
+                                    <div class="screen screen-3"></div>
+                                </div>
+                            </div>
+                            <div class="project-overlay">
+                                <a href="https://www.zoho.com/assist/" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>View Live</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <div class="project-badge">Featured Project</div>
+                            <h3>Zoho Assist</h3>
+                            <p>A cloud-based remote support and remote access software that enables IT professionals and support technicians to remotely connect to and troubleshoot computers, mobile devices, and other endpoints. </p>
+                            <div class="project-features">
+                                <div class="feature">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Real-time Connection</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure Access</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-globe"></i>
+                                    <span>Cross-Platform</span>
+                                </div>
+                            </div>
+                            <div class="project-tech">
+                                <span>Java</span>
+                                <span>JavaScript</span>
+                                <span>Redis</span>
+                                <span>SQL</span>
+                                <span>Cloud</span>
+                            </div>
+                            <a href="https://www.zoho.com/assist/" target="_blank" class="btn btn-primary btn-small">
+                                View Project <i class="fas fa-arrow-right"></i>
                             </a>
                         </div>
-                        <div class="project-placeholder">
-                            <i class="fas fa-desktop"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Zoho Assist</h3>
-                        <p>A cloud-based remote support and remote access software that enables IT professionals and support technicians to remotely connect to and troubleshoot computers, mobile devices, and other endpoints.</p>
-                        <div class="project-tech">
-                            <span>Java</span>
-                            <span>JavaScript</span>
-                            <span>Redis</span>
-                            <span>SQL</span>
-                            <span>Cloud</span>
-                        </div>
-                        <a href="https://www.zoho.com/assist/" target="_blank" class="btn btn-small">View Project <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -234,16 +408,33 @@
     <!-- Education Section -->
     <section class="education" id="education">
         <div class="container">
-            <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
-            <div class="education-card">
-                <div class="education-icon">
-                    <i class="fas fa-graduation-cap"></i>
+            <h2 class="section-title fade-in">My <span class="gradient-text">Education</span></h2>
+            <div class="education-card fade-in">
+                <div class="education-card-inner">
+                    <div class="education-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div class="education-icon-ring"></div>
+                    </div>
+                    <div class="education-content">
+                        <h3>Bachelor of Technology (B.Tech)</h3>
+                        <h4>Electrical and Electronics Engineering</h4>
+                        <p class="education-institute">
+                            <i class="fas fa-university"></i> SMVEC / Pondicherry University
+                        </p>
+                        <div class="education-details">
+                            <span class="education-year">
+                                <i class="fas fa-calendar-alt"></i> 2014 - 2018
+                            </span>
+                            <span class="education-location">
+                                <i class="fas fa-map-marker-alt"></i> Puducherry, India
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div class="education-content">
-                    <h3>Bachelor of Technology (B.Tech)</h3>
-                    <h4>Electrical and Electronics Engineering</h4>
-                    <p class="education-institute">SMVEC / Pondicherry University</p>
-                    <span class="education-year">2014 - 2018</span>
+                <div class="education-decoration">
+                    <div class="decoration-circle"></div>
+                    <div class="decoration-circle"></div>
+                    <div class="decoration-circle"></div>
                 </div>
             </div>
         </div>
@@ -252,33 +443,43 @@
     <!-- Contact Section -->
     <section class="contact" id="contact">
         <div class="container">
-            <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-            <p class="contact-intro">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology! </p>
-            <div class="contact-cards">
-                <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" class="contact-card">
-                    <div class="contact-icon linkedin">
-                        <i class="fab fa-linkedin-in"></i>
-                    </div>
-                    <h3>LinkedIn</h3>
-                    <p>Let's connect professionally</p>
-                </a>
-                <a href="https://github.com/rajravi24" target="_blank" class="contact-card">
-                    <div class="contact-icon github">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <h3>GitHub</h3>
-                    <p>Check out my code</p>
-                </a>
-                <a href="mailto:contact@rajkumar.dev" class="contact-card">
-                    <div class="contact-icon email">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h3>Email</h3>
-                    <p>Drop me a message</p>
-                </a>
+            <h2 class="section-title fade-in">Get In <span class="gradient-text">Touch</span></h2>
+            <p class="contact-intro fade-in">I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology! </p>
+            
+            <div class="contact-wrapper fade-in">
+                <div class="contact-cards">
+                    <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" class="contact-card magnetic">
+                        <div class="contact-card-bg"></div>
+                        <div class="contact-icon linkedin">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                        <h3>LinkedIn</h3>
+                        <p>Let's connect professionally</p>
+                        <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="https://github.com/rajravi24" target="_blank" class="contact-card magnetic">
+                        <div class="contact-card-bg"></div>
+                        <div class="contact-icon github">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>Check out my code</p>
+                        <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="mailto:contact@rajkumar.dev" class="contact-card magnetic">
+                        <div class="contact-card-bg"></div>
+                        <div class="contact-icon email">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>Drop me a message</p>
+                        <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
             </div>
-            <div class="resume-download">
-                <a href="#" class="btn btn-primary btn-large">
+            
+            <div class="resume-download fade-in">
+                <a href="#" class="btn btn-primary btn-large magnetic">
                     <i class="fas fa-download"></i> Download Resume
                 </a>
             </div>
@@ -289,20 +490,30 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p class="footer-logo">Rajkumar <span class="gradient-text">Ravichandran</span></p>
-                <p class="footer-tagline">Building the future, one line of code at a time. </p>
+                <div class="footer-logo-section">
+                    <p class="footer-logo">Rajkumar <span class="gradient-text">Ravichandran</span></p>
+                    <p class="footer-tagline">Building the future, one line of code at a time. </p>
+                </div>
                 <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/rajkumar-ravichandran-a4a33b14b/" target="_blank" aria-label="LinkedIn" class="magnetic">
                         <i class="fab fa-linkedin-in"></i>
                     </a>
-                    <a href="https://github.com/rajravi24" target="_blank" aria-label="GitHub">
+                    <a href="https://github.com/rajravi24" target="_blank" aria-label="GitHub" class="magnetic">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
-                <p class="footer-copyright">&copy; 2025 Rajkumar Ravichandran. All rights reserved.</p>
+                <div class="footer-bottom">
+                    <p class="footer-copyright">&copy; 2025 Rajkumar Ravichandran. All rights reserved. </p>
+                    <p class="footer-made">Made with <span class="heart">❤️</span> and lots of ☕</p>
+                </div>
             </div>
         </div>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script src="script.js"></script>
 </body>
